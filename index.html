@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Rodríguez — Diseñador gráfico</title>
+  <meta name="description" content="Portfolio de Alex Rodríguez, diseñador gráfico en Toledo. Identidad visual, branding, diseño web, cartelería, packaging y vídeo.">
+  <script>/* idioma y clase js antes de pintar: evita parpadeos */
+    (function(){var r=document.documentElement;r.classList.add("js");try{var l=localStorage.getItem("idioma");if(l){r.dataset.lang=l;r.lang=l;}}catch(e){}})();
+    /* transición: entre dos proyectos, deslizamiento; desde/hacia la home, solo la imagen vuela */
+    addEventListener("pagereveal",function(e){try{var d=navigation.activation.from;if(!e.viewTransition||!d)return;if(new URL(d.url).pathname.indexOf("/proyectos/")>-1&&location.pathname.indexOf("/proyectos/")>-1)e.viewTransition.types.add("entre-proyectos");}catch(x){}});
+  </script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"proyectos/*"},"eagerness":"moderate"}]}</script>
+  <meta name="author" content="Alex Rodríguez">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alex Rodríguez — Diseñador gráfico">
+  <meta property="og:description" content="Portfolio de Alex Rodríguez, diseñador gráfico en Toledo. Identidad visual, branding, diseño web, cartelería, packaging y vídeo.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Al publicar con dominio: añadir canonical, og:url y og:image con la dirección completa -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Alex Rodríguez", "alternateName": "Alejandro Rincón Rodríguez", "jobTitle": "Diseñador gráfico", "email": "mailto:design.alexrodriguez@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Toledo", "addressCountry": "ES"}, "knowsAbout": ["Identidad visual", "Branding", "Diseño web", "UX/UI", "Packaging", "Cartelería", "Vídeo", "Fotomontaje"], "sameAs": ["https://www.behance.net/alejandro-rincon", "https://www.instagram.com/bastard.vision/", "https://www.linkedin.com/in/alejandro-rinc%C3%B3n-rodr%C3%ADguez-bb709528a/"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css?v=23">
+</head>
+<body>
+  <span hidden data-title-es="Alex Rodríguez — Diseñador gráfico" data-title-en="Alex Rodríguez — Graphic designer"></span>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <a class="cabecera__marca" href="index.html">
+      <strong>Alex Rodríguez</strong>
+      <span lang="es">Diseñador gráfico</span><span lang="en">Graphic designer</span>
+    </a>
+    <nav class="cabecera__menu" aria-label="Menú">
+      <a href="#trabajo"><span lang="es">Trabajo</span><span lang="en">Work</span></a>
+      <a href="#sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+      <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="cabecera__idioma" >
+      <button type="button" data-set-lang title="Cambiar idioma / Change language"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="solo-lector">Alex Rodríguez — <span lang="es">Diseñador gráfico</span><span lang="en">Graphic designer</span></h1>
+
+    <!-- ============ TRABAJO ============ -->
+    <section class="trabajo" id="trabajo" data-vista="cuadricula">
+      <div class="barra">
+        <div class="filtros" role="group" aria-label="Filtros">
+          <button class="chip" type="button" data-filtro="todo" aria-pressed="true"><span lang="es">Todo</span><span lang="en">All</span></button>
+          <button class="chip" type="button" data-filtro="branding" aria-pressed="false">Branding</button>
+          <button class="chip" type="button" data-filtro="packaging" aria-pressed="false">Packaging</button>
+          <button class="chip" type="button" data-filtro="arte" aria-pressed="false"><span lang="es">Arte digital</span><span lang="en">Digital art</span></button>
+        </div>
+        <div class="vistas">
+          <button class="chip chip--vista" type="button" data-vista-toggle title="Cambiar vista / Change view">
+            <span class="a-cuadricula"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.5" y="1.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="1.5" y="9.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span lang="es">Cuadrícula</span><span lang="en">Grid</span></span>
+            <span class="a-lista"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 3.5h14M1 8h14M1 12.5h14" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><span lang="es">Lista</span><span lang="en">List</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vista índice -->
+      <ol class="indice">
+        <li class="indice__fila" data-cat="branding" data-img="img/circulo-arte/01-portada.jpg">
+          <a href="proyectos/circulo-arte.html">
+            <span class="indice__num etiqueta etiqueta--gris">[01]</span>
+            <span class="indice__nombre">Círculo de Arte de Toledo<sup lang="es">Identidad visual</sup><sup lang="en">Visual identity</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris"><span lang="es">Centro cultural</span><span lang="en">Cultural centre</span></span>
+            <span class="indice__anio etiqueta">2026</span>
+          </a>
+        </li>
+        <li class="indice__fila" data-cat="packaging branding" data-img="img/portadas/lucky.jpg">
+          <a href="proyectos/lucky.html">
+            <span class="indice__num etiqueta etiqueta--gris">[02]</span>
+            <span class="indice__nombre">LUCKY<sup lang="es">Packaging · Etiqueta</sup><sup lang="en">Packaging · Label</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris"><span lang="es">Vino</span><span lang="en">Wine</span></span>
+            <span class="indice__anio etiqueta">2026</span>
+          </a>
+        </li>
+        <li class="indice__fila" data-cat="packaging branding" data-img="img/portadas/las-tres-gracias.jpg">
+          <a href="proyectos/las-tres-gracias.html">
+            <span class="indice__num etiqueta etiqueta--gris">[03]</span>
+            <span class="indice__nombre">Las Tres Gracias<sup lang="es">Packaging · Etiqueta</sup><sup lang="en">Packaging · Label</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris">Tequila</span>
+            <span class="indice__anio etiqueta">2023</span>
+          </a>
+        </li>
+        <li class="indice__fila" data-cat="branding" data-img="img/portadas/bud-buddies.jpg">
+          <a href="proyectos/bud-buddies.html">
+            <span class="indice__num etiqueta etiqueta--gris">[04]</span>
+            <span class="indice__nombre">Bud&amp;Buddies<sup lang="es">Identidad visual</sup><sup lang="en">Visual identity</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris"><span lang="es">Floristería</span><span lang="en">Flower shop</span></span>
+            <span class="indice__anio etiqueta">2023</span>
+          </a>
+        </li>
+        <li class="indice__fila" data-cat="packaging" data-img="img/portadas/prisoner85.jpg">
+          <a href="proyectos/prisoner85.html">
+            <span class="indice__num etiqueta etiqueta--gris">[05]</span>
+            <span class="indice__nombre">PRISONER.85<sup lang="es">Packaging · Etiqueta</sup><sup lang="en">Packaging · Label</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris">Whisky</span>
+            <span class="indice__anio etiqueta">2023</span>
+          </a>
+        </li>
+        <li class="indice__fila" data-cat="packaging" data-img="img/portadas/spirit-western.jpg">
+          <a href="proyectos/spirit-western.html">
+            <span class="indice__num etiqueta etiqueta--gris">[06]</span>
+            <span class="indice__nombre">Spirit of the West<sup lang="es">Packaging · Ilustración</sup><sup lang="en">Packaging · Illustration</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris"><span lang="es">Cerveza</span><span lang="en">Beer</span></span>
+            <span class="indice__anio etiqueta">2023</span>
+          </a>
+        </li>
+        <li class="indice__fila" data-cat="packaging branding" data-img="img/portadas/nudy.jpg">
+          <a href="proyectos/nudy.html">
+            <span class="indice__num etiqueta etiqueta--gris">[07]</span>
+            <span class="indice__nombre">NUDY<sup>Branding · Packaging</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris"><span lang="es">Cosmética</span><span lang="en">Skincare</span></span>
+            <span class="indice__anio etiqueta">2023</span>
+          </a>
+        </li>
+        <li class="indice__fila" data-cat="arte" data-img="img/portadas/carteleria-cine.jpg?v=2">
+          <a href="proyectos/carteleria-cine.html">
+            <span class="indice__num etiqueta etiqueta--gris">[08]</span>
+            <span class="indice__nombre">Cartelería cinematográfica<sup lang="es">Recopilación</sup><sup lang="en">Collection</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris"><span lang="es">Cine</span><span lang="en">Film</span></span>
+            <span class="indice__anio etiqueta">2021–2024</span>
+          </a>
+        </li>
+        <li class="indice__fila" data-cat="arte" data-img="img/portadas/photo-manipulation.jpg">
+          <a href="proyectos/fotomontaje.html">
+            <span class="indice__num etiqueta etiqueta--gris">[09]</span>
+            <span class="indice__nombre"><span lang="es">Fotomontaje</span><span lang="en">Photo manipulation</span><sup lang="es">Recopilación</sup><sup lang="en">Compilation</sup></span>
+            <span class="indice__extra etiqueta etiqueta--gris"><span lang="es">Retoque</span><span lang="en">Retouching</span></span>
+            <span class="indice__anio etiqueta">2023</span>
+          </a>
+        </li>
+      </ol>
+
+      <!-- Vista cuadrícula -->
+      <div class="cuadricula">
+        <a class="tarjeta" style="--col:1 / span 6; --ar:3 / 2" data-cat="branding" data-video="img/circulo-arte/02-transicion.mp4" href="proyectos/circulo-arte.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-circulo-arte; view-transition-class: foto"><img src="img/circulo-arte/01-portada.jpg" alt="Logotipo del Círculo de Arte de Toledo" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre">Círculo de Arte de Toledo</span><span class="etiqueta etiqueta--gris"><span lang="es">Identidad visual</span><span lang="en">Visual identity</span> — 2026</span></div>
+        </a>
+        <a class="tarjeta" style="--col:9 / span 3; --ar:3 / 4; --mt:14vh" data-cat="packaging branding" href="proyectos/lucky.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-lucky; view-transition-class: foto"><img src="img/portadas/lucky.jpg" alt="Botella de vino LUCKY con la etiqueta plateada rascada y un panel naranja debajo" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre">LUCKY</span><span class="etiqueta etiqueta--gris">Packaging — 2026</span></div>
+        </a>
+        <a class="tarjeta" style="--col:2 / span 4; --ar:4 / 3" data-cat="packaging branding" href="proyectos/las-tres-gracias.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-las-tres-gracias; view-transition-class: foto"><img src="img/las-tres-gracias/botella-cielo.jpg" alt="Botella de tequila Las Tres Gracias sobre cielo azul" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre">Las Tres Gracias</span><span class="etiqueta etiqueta--gris">Packaging — 2023</span></div>
+        </a>
+        <a class="tarjeta" style="--col:8 / span 3; --ar:4 / 5; --mt:12vh" data-cat="branding" href="proyectos/bud-buddies.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-bud-buddies; view-transition-class: foto"><img src="img/portadas/bud-buddies.jpg" alt="Identidad de Bud&amp;Buddies Flower Studio" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre">Bud&amp;Buddies</span><span class="etiqueta etiqueta--gris">Branding — 2023</span></div>
+        </a>
+        <a class="tarjeta" style="--col:1 / span 3; --ar:3 / 4" data-cat="packaging" href="proyectos/prisoner85.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-prisoner85; view-transition-class: foto"><img src="img/portadas/prisoner85.jpg" alt="Etiqueta del whisky PRISONER.85" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre">PRISONER.85</span><span class="etiqueta etiqueta--gris">Packaging — 2023</span></div>
+        </a>
+        <a class="tarjeta" style="--col:6 / span 4; --ar:808 / 632; --mt:14vh" data-cat="packaging" href="proyectos/spirit-western.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-spirit-western; view-transition-class: foto"><img src="img/portadas/spirit-western.jpg" alt="Etiqueta de cerveza Spirit of the West" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre">Spirit of the West</span><span class="etiqueta etiqueta--gris">Packaging — 2023</span></div>
+        </a>
+        <a class="tarjeta" style="--col:2 / span 4; --ar:16 / 10" data-cat="packaging branding" href="proyectos/nudy.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-nudy; view-transition-class: foto"><img src="img/portadas/nudy.jpg" alt="Packaging de cosmética NUDY" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre">NUDY</span><span class="etiqueta etiqueta--gris">Branding — 2023</span></div>
+        </a>
+        <a class="tarjeta" style="--col:8 / span 3; --ar:3 / 4; --mt:12vh" data-cat="arte" data-pase="img/carteleria-cine/pase/" data-pase-n="37" href="proyectos/carteleria-cine.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-carteleria-cine; view-transition-class: foto"><img src="img/portadas/carteleria-cine.jpg?v=2" alt="Cartel de Sound of Metal, de la recopilación de carteles de cine" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre">Cartelería cinematográfica</span><span class="etiqueta etiqueta--gris"><span lang="es">Recopilación</span><span lang="en">Collection</span> — 2021–2024</span></div>
+        </a>
+        <a class="tarjeta" style="--col:4 / span 5; --ar:16 / 10" data-cat="arte" href="proyectos/fotomontaje.html">
+          <div class="tarjeta__img" style="view-transition-name: vt-fotomontaje; view-transition-class: foto"><img src="img/portadas/photo-manipulation.jpg" alt="Recopilación de fotomontajes" loading="lazy"></div>
+          <div class="tarjeta__pie"><span class="tarjeta__nombre"><span lang="es">Fotomontaje</span><span lang="en">Photo manipulation</span></span><span class="etiqueta etiqueta--gris"><span lang="es">Retoque</span><span lang="en">Retouching</span> — 2023</span></div>
+        </a>
+      </div>
+
+      <div class="vista-previa" aria-hidden="true"><img src="img/portadas/las-tres-gracias.jpg" alt=""></div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section class="seccion" id="sobre-mi">
+      <div class="seccion__cab">
+        <span class="etiqueta"><span lang="es">Sobre mí</span><span lang="en">About</span></span>
+      </div>
+      <div class="sobre">
+        <div class="sobre__foto aparece"><span class="etiqueta etiqueta--gris"><span lang="es">Foto pendiente</span><span lang="en">Photo coming soon</span></span></div>
+        <p class="sobre__texto aparece">
+          <span lang="es">Soy Alex, diseñador gráfico y artista visual. Me formé en comunicación audiovisual, diseño publicitario y UX/UI, y desde 2019 diseño identidades, webs, carteles, envases e imágenes <em>que no solo impactan, sino que cuentan algo.</em></span>
+          <span lang="en">I’m Alex, a graphic designer and visual artist. I trained in audiovisual communication, advertising design and UX/UI, and since 2019 I’ve been designing identities, websites, posters, packaging and images <em>that don’t just look striking, but say something.</em></span>
+        </p>
+        <div class="sobre__cv aparece">
+          <a class="boton" href="cv/CV-Alex-Rodriguez.pdf" download><span lang="es">Descargar CV</span><span lang="en">Download CV</span> ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE (contacto en todas las páginas) ============ -->
+  <footer class="pie" id="contacto">
+    <div class="contacto">
+      <h2 class="contacto__titular"><span lang="es">Hablemos</span><span lang="en">Say hello</span><span class="punto">.</span></h2>
+      <div class="contacto__fila">
+        <p class="contacto__texto">
+          <span lang="es">¿Tienes un proyecto en mente? Escríbeme.</span>
+          <span lang="en">Have a project in mind? Drop me a line.</span>
+        </p>
+        <a class="contacto__correo" href="mailto:design.alexrodriguez@gmail.com" data-copiar="design.alexrodriguez@gmail.com" aria-describedby="copiar-ayuda">design.alexrodriguez@gmail.com<span class="contacto__aviso" role="status" aria-live="polite"></span></a><span id="copiar-ayuda" class="solo-lector"><span lang="es">Clic para copiar el correo</span><span lang="en">Click to copy the email</span></span>
+        <div class="redes">
+          <a class="boton boton--borde" href="https://www.behance.net/alejandro-rincon" target="_blank" rel="noopener">Behance ↗</a>
+          <a class="boton boton--borde" href="https://www.instagram.com/bastard.vision/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="boton boton--borde" href="https://www.linkedin.com/in/alejandro-rinc%C3%B3n-rodr%C3%ADguez-bb709528a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="pie__barra">
+      <span class="etiqueta etiqueta--gris">© 2026 Alex Rodríguez</span>
+      <a class="etiqueta" href="#">↑ <span lang="es">Volver arriba</span><span lang="en">Back to top</span></a>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=13"></script>
+</body>
+</html>

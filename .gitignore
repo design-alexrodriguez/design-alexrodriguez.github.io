@@ -1,0 +1,6 @@
+_export/
+_plantilla-proyecto/
+_retirados/
+*.pdf.tmp
+Thumbs.db
+desktop.ini
