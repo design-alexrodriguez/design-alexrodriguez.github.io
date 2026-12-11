@@ -568,3 +568,14 @@ html.visor-activo { overflow: hidden; }
   .galeria--mosaico > .g-fila--carteles { display: contents; }
   .galeria--mosaico > .g-fila--carteles > figure { break-inside: avoid; margin-bottom: 10px; }
 }
+
+/* Móvil: en las fichas de proyecto, una pieza por fila y a sangre (de borde a borde de la pantalla) */
+@media (max-width: 900px) {
+  .galeria { margin-inline: calc(-1 * var(--margen)); }
+  .galeria:not(.galeria--mosaico) > .g-fila { flex-direction: column; }
+  .galeria:not(.galeria--mosaico) > .g-fila > figure { flex: none !important; width: 100%; }
+  .galeria:not(.galeria--mosaico) .g-fila--vv img,
+  .galeria:not(.galeria--mosaico) .g-fila--vv video { height: auto; object-fit: contain; }
+  .galeria:not(.galeria--mosaico) > figure.g-mitad-centro { width: 100%; }
+  .galeria--mosaico { columns: 1; }
+}
