@@ -168,15 +168,16 @@ html[data-lang="en"] [lang="es"]:not(html) { display: none !important; }
 .vista-previa {
   position: fixed; top: 0; left: 0;
   width: clamp(220px, 22vw, 360px);
-  aspect-ratio: 808 / 632;
+  aspect-ratio: 808 / 632;   /* hasta que main.js pone el tamaño de cada imagen (su proporción original) */
   pointer-events: none;
   z-index: 45;
   opacity: 0;
   transform: scale(.92); transform-origin: 0 0;
-  transition: opacity .25s var(--ease), transform .35s var(--ease);
+  transition: opacity .25s var(--ease), transform .35s var(--ease), width .45s var(--ease), height .45s var(--ease);
   overflow: hidden;
 }
 .vista-previa.activa { opacity: 1; transform: scale(1); }
+.vista-previa[style*="height"] { aspect-ratio: auto; }
 .vista-previa img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Vista cuadrícula ---------- */

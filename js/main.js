@@ -109,9 +109,32 @@
       x = e.clientX; y = e.clientY;
       if (!raf) raf = requestAnimationFrame(mover);
     }, { passive: true });
-    indice.querySelectorAll(".indice__fila").forEach(fila => {
+    // cada imagen sale en su proporción original; el tamaño cambia con suavidad de una a otra
+    // (misma superficie para todas: las verticales no se hacen enormes ni las horizontales diminutas)
+    const proporciones = {};
+    const filas = [...indice.querySelectorAll(".indice__fila")];
+    const medirTodas = () => filas.forEach(f => {
+      const r = f.dataset.img;
+      if (!r || proporciones[r]) return;
+      const i = new Image();
+      i.onload = () => { proporciones[r] = i.naturalWidth / i.naturalHeight; };
+      i.src = r;
+    });
+    indice.addEventListener("pointerenter", medirTodas, { once: true });
+    function tamano(r) {
+      const base = Math.min(360, Math.max(220, innerWidth * 0.22));   // el ancho de antes, con su proporción 808/632
+      const area = base * base * 632 / 808;
+      previa.style.width = Math.round(Math.sqrt(area * r)) + "px";
+      previa.style.height = Math.round(Math.sqrt(area / r)) + "px";
+    }
+    filas.forEach(fila => {
       fila.addEventListener("mouseenter", () => {
         img.src = fila.dataset.img;
+        if (proporciones[fila.dataset.img]) tamano(proporciones[fila.dataset.img]);
+        else img.addEventListener("load", () => {
+          proporciones[fila.dataset.img] = img.naturalWidth / img.naturalHeight;
+          if (img.getAttribute("src") === fila.dataset.img) tamano(proporciones[fila.dataset.img]);
+        }, { once: true });
         let v = previa.querySelector("video");
         if (fila.dataset.video) {
           if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; previa.appendChild(v); }
