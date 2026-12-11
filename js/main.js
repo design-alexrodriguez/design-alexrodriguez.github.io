@@ -3,6 +3,7 @@
 
 (function () {
   const raiz = document.documentElement;
+  const EXPORT = !!window.__EXPORT__;   // en el HTML único (exportar.py) la navegación la lleva su propio enrutador
 
   /* ---------- Sin palabras viudas ----------
      Une las dos últimas palabras de cada texto con un espacio de no separación: así la última línea
@@ -48,6 +49,11 @@
   document.querySelectorAll("[data-copiar]").forEach(a => {
     const aviso = a.querySelector(".contacto__aviso");
     let t = null;
+    // en móvil (sin ratón) el correo se abre en la app de correo; con ratón, clic = copiar
+    if (matchMedia("(hover: none)").matches) {
+      a.removeAttribute("aria-describedby");
+      return;
+    }
     a.addEventListener("click", async e => {
       e.preventDefault();
       const texto = a.dataset.copiar;
@@ -251,6 +257,7 @@
     let lista = [], pos = 0, origen = null;
 
     function pintar() {
+      quitarZoom();
       const img = lista[pos];
       const esVideo = img.tagName === "VIDEO";
       vImg.hidden = esVideo; vVid.hidden = !esVideo;
@@ -260,7 +267,7 @@
         vVid.setAttribute("aria-label", img.getAttribute("aria-label") || "");
       } else {
         vVid.pause(); vVid.removeAttribute("src");
-        vImg.src = img.currentSrc || img.src;
+        vImg.src = img.src;
         vImg.alt = img.alt;
       }
       const cap = img.closest("figure")?.querySelector("figcaption");
@@ -283,7 +290,7 @@
       const t = img.closest("[data-pagina], body").querySelector(".ficha__titulo");
       visor.querySelector(".visor__titulo").textContent = t ? t.textContent : "";
       // precargar vecinas
-      [lista[(pos + 1) % lista.length], lista[(pos - 1 + lista.length) % lista.length]].forEach(i => { if (i.tagName === "IMG") new Image().src = i.currentSrc || i.src; });
+      [lista[(pos + 1) % lista.length], lista[(pos - 1 + lista.length) % lista.length]].forEach(i => { if (i.tagName === "IMG") new Image().src = i.src; });
     }
     // la ficha de película va a la derecha del cartel, separada y abajo (en móvil va arriba, por CSS)
     function colocarFicha() {
@@ -299,20 +306,29 @@
       f.style.transform = "none";
     }
     addEventListener("resize", () => { if (visor.classList.contains("abierto")) colocarFicha(); });
+    const conRaton = matchMedia("(hover: hover)").matches;
     function abrir(img) {
       lista = [...img.closest(".galeria").querySelectorAll("img, video")];
       pos = lista.indexOf(img); origen = img;
       pintar();
       visor.classList.add("abierto");
       raiz.classList.add("visor-activo");
+      // una entrada en el historial: el botón «Atrás» del móvil cierra la foto en vez de salir del proyecto
+      if (!EXPORT && !(history.state && history.state.visor)) history.pushState({ visor: true }, "");
       vCerrar.focus({ preventScroll: true });
     }
-    function cerrar() {
+    function cerrarYa() {
       visor.classList.remove("abierto");
       vVid.pause();
+      quitarZoom();
       raiz.classList.remove("visor-activo");
       if (origen) origen.focus?.({ preventScroll: true });
     }
+    function cerrar() {
+      if (!EXPORT && history.state && history.state.visor) history.back();   // popstate lo cierra
+      else cerrarYa();
+    }
+    addEventListener("popstate", () => { if (visor.classList.contains("abierto")) cerrarYa(); });
     const mover = d => { pos = (pos + d + lista.length) % lista.length; pintar(); };
 
     document.addEventListener("click", e => {
@@ -322,8 +338,11 @@
     visor.querySelector(".visor__flecha--ant").addEventListener("click", () => mover(-1));
     visor.querySelector(".visor__flecha--sig").addEventListener("click", () => mover(1));
     vCerrar.addEventListener("click", cerrar);
-    vImg.addEventListener("click", cerrar);
-    visor.querySelector(".visor__escena").addEventListener("click", e => { if (e.target === e.currentTarget) cerrar(); });
+    // con ratón, clic en la foto o en el fondo = cerrar; en móvil no (se tocaba sin querer): «Cerrar», «Atrás» o deslizar hacia abajo
+    if (conRaton) {
+      vImg.addEventListener("click", cerrar);
+      visor.querySelector(".visor__escena").addEventListener("click", e => { if (e.target === e.currentTarget) cerrar(); });
+    }
     addEventListener("keydown", e => {
       if (!visor.classList.contains("abierto")) return;
       if (e.key === "Escape") cerrar();
@@ -337,15 +356,129 @@
         f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
       }
     });
-    // deslizar en móvil
-    let x0 = null, y0 = 0;
-    visor.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    visor.addEventListener("touchend", e => {
+    /* Móvil: deslizar a los lados = otra foto; hacia abajo = cerrar.
+       Zoom: pellizcar con dos dedos o doble toque; con zoom, un dedo mueve la foto. */
+    const escena = visor.querySelector(".visor__escena");
+    let esc = 1, tx = 0, ty = 0;                    // escala y desplazamiento de la foto
+    let x0 = null, y0 = 0, t0 = 0, movido = false;  // gesto de un dedo
+    let pinza = null;                               // gesto de dos dedos
+    let ultimoToque = 0, ux = 0, uy = 0;            // para el doble toque
+    function aplicar() {
+      const w = vImg.offsetWidth, h = vImg.offsetHeight;
+      const mx = (esc - 1) * w / 2, my = (esc - 1) * h / 2;   // sin dejar huecos al mover
+      tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty));
+      vImg.style.transform = esc > 1 ? `translate(${tx}px, ${ty}px) scale(${esc})` : "";
+      visor.classList.toggle("zoom", esc > 1);
+    }
+    function quitarZoom() { esc = 1; tx = ty = 0; vImg.style.transform = ""; visor.classList.remove("zoom"); }
+    function centro() { const r = vImg.getBoundingClientRect(); return [r.left + r.width / 2 - tx, r.top + r.height / 2 - ty]; }
+    const distancia = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    escena.addEventListener("touchstart", e => {
+      if (e.touches.length === 2 && !vImg.hidden) {
+        const [cx, cy] = centro(), mx = (e.touches[0].clientX + e.touches[1].clientX) / 2, my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        pinza = { d: distancia(e.touches), esc, ux: (mx - cx - tx) / esc, uy: (my - cy - ty) / esc };
+        x0 = null;
+      } else if (e.touches.length === 1) {
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); movido = false;
+        pinza = null;
+      }
+    }, { passive: true });
+    escena.addEventListener("touchmove", e => {
+      if (pinza && e.touches.length === 2) {
+        e.preventDefault();
+        const [cx, cy] = centro(), mx = (e.touches[0].clientX + e.touches[1].clientX) / 2, my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        esc = Math.max(1, Math.min(4, pinza.esc * distancia(e.touches) / pinza.d));
+        tx = mx - cx - pinza.ux * esc; ty = my - cy - pinza.uy * esc;
+        aplicar();
+      } else if (x0 !== null && e.touches.length === 1) {
+        const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+        if (Math.abs(dx) + Math.abs(dy) > 8) movido = true;
+        if (esc > 1) {                                // con zoom: arrastrar la foto
+          e.preventDefault();
+          tx += dx; ty += dy; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+          aplicar();
+        }
+      }
+    }, { passive: false });
+    escena.addEventListener("touchend", e => {
+      if (pinza) { if (e.touches.length < 2) { pinza = null; if (esc < 1.05) quitarZoom(); } return; }
       if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) mover(dx < 0 ? 1 : -1);
+      const p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0;
+      if (esc === 1 && movido) {
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) mover(dx < 0 ? 1 : -1);
+        else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) cerrar();
+      } else if (!movido && Date.now() - t0 < 300 && e.target === vImg) {
+        // doble toque sobre la foto: amplía en ese punto (o vuelve al tamaño normal)
+        if (Date.now() - ultimoToque < 320 && Math.hypot(p.clientX - ux, p.clientY - uy) < 30) {
+          if (esc > 1) quitarZoom();
+          else { const [cx, cy] = centro(); esc = 2.5; tx = (p.clientX - cx) * (1 - esc); ty = (p.clientY - cy) * (1 - esc); aplicar(); }
+          ultimoToque = 0;
+        } else { ultimoToque = Date.now(); ux = p.clientX; uy = p.clientY; }
+      }
       x0 = null;
     }, { passive: true });
+  }
+
+  /* ---------- Cabecera: en móvil se esconde al bajar y vuelve al subir ---------- */
+  if (cabecera) {
+    const movil = matchMedia("(max-width: 900px)");
+    let ultimaY = scrollY;
+    addEventListener("scroll", () => {
+      const y = scrollY;
+      if (!movil.matches || y < 120 || raiz.classList.contains("visor-activo")) raiz.classList.remove("cab-oculta");
+      else if (y > ultimaY + 6) raiz.classList.add("cab-oculta");
+      else if (y < ultimaY - 6) raiz.classList.remove("cab-oculta");
+      if (Math.abs(y - ultimaY) > 6 || y < 120) ultimaY = y;
+    }, { passive: true });
+  }
+
+  /* ---------- Enlaces a secciones (#sobre-mi, #contacto, ↑ arriba): desplazamiento suave y corto ---------- */
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function irA(destinoY) {
+    destinoY = Math.max(0, Math.min(destinoY, document.documentElement.scrollHeight - innerHeight));
+    const desde = scrollY, dist = destinoY - desde;
+    if (sinMovimiento || Math.abs(dist) < 2) { scrollTo({ top: destinoY, behavior: "instant" }); return; }
+    const dur = Math.min(750, 320 + Math.abs(dist) / 12), t0 = performance.now();
+    const curva = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    (function paso(ahora) {
+      const t = Math.min(1, (ahora - t0) / dur);
+      scrollTo({ top: desde + dist * curva(t), behavior: "instant" });
+      if (t < 1) requestAnimationFrame(paso);
+    })(t0);
+  }
+  if (!EXPORT) document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const h = a.getAttribute("href");
+    const destino = h === "#" ? null : document.getElementById(decodeURIComponent(h.slice(1)));
+    if (h !== "#" && !destino) return;
+    e.preventDefault();
+    irA(destino ? destino.getBoundingClientRect().top + scrollY : 0);
+    history.replaceState(history.state, "", h === "#" ? location.pathname + location.search : h);
+  });
+
+  /* ---------- Volver al índice al mismo punto donde estabas ---------- */
+  if (!EXPORT) {
+    if (document.querySelector("#trabajo")) {
+      addEventListener("pagehide", () => { try { sessionStorage.setItem("scrollIndice", String(scrollY)); } catch (e) {} });
+      const restaurar = () => {
+        let volver = null;
+        try { volver = sessionStorage.getItem("volverIndice"); sessionStorage.removeItem("volverIndice"); } catch (e) {}
+        if (!volver) return;
+        const y = +(sessionStorage.getItem("scrollIndice") || 0);
+        const poner = () => scrollTo({ top: y, behavior: "instant" });
+        poner(); requestAnimationFrame(poner); addEventListener("load", poner, { once: true });
+      };
+      // si la portada se precargó en segundo plano, se espera a que de verdad se muestre
+      if (document.prerendering) document.addEventListener("prerenderingchange", restaurar, { once: true }); else restaurar();
+    }
+    document.querySelectorAll(".volver").forEach(a => a.addEventListener("click", e => {
+      let ref = null;
+      try { ref = new URL(document.referrer); } catch (x) {}
+      const desdeIndice = ref && ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname);
+      if (desdeIndice && history.length > 1) { e.preventDefault(); history.back(); return; }   // vuelve tal cual estaba
+      try { sessionStorage.setItem("volverIndice", "1"); } catch (x) {}
+    }));
   }
 
   /* ---------- Aparición al hacer scroll ---------- */
